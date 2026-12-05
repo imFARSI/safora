@@ -253,6 +253,7 @@ flowchart LR
 **AI tools**
 - **Claude** (Anthropic) helped write the code, the example data and the documentation.
 - **Gemini** (Google) is the vision model planned for the build. It is not in this repository yet.
+- **Google Veo** generated the scenes in the pitch video.
 - No image or video in this repository was made by AI. Every photograph is a real, credited photograph (listed below).
 
 **Open-source tools and assets used now**
