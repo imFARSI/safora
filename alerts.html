@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Alerts | Safora demo</title>
+  <meta name="description" content="Safora demo workspace: heat and camera alerts in one queue, each taken from acknowledgement to an EHS close. Example data only.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="app-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="app">
+    <aside class="side">
+      <a class="brand" href="heat" aria-label="Safora demo, heat compliance"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg1" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2994A"/><stop offset=".5" stop-color="#1F9D8C"/><stop offset="1" stop-color="#2F6EA8"/></linearGradient></defs><path d="M16 2.4 27.4 6.5v8.7c0 7-4.7 12.5-11.4 14.6C9.3 27.7 4.6 22.2 4.6 15.2V6.5Z" fill="url(#lg1)"/><path d="M8.6 15.9c2-3.6 4.5-5.4 7.4-5.4s5.4 1.8 7.4 5.4c-2 3.6-4.5 5.4-7.4 5.4s-5.4-1.8-7.4-5.4Z" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="15.9" r="2.4" fill="#fff"/></svg></span><span translate="no">Safora</span></a>
+      <div class="site-pick"><b>Sample Factory, Gazipur</b><span>Day shift &middot; 08:00–17:00</span></div>
+      <nav class="snav" aria-label="Main">
+        <a href="heat"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-thermometer-sun"/></svg>Heat compliance</a>
+        <a href="video"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-cctv"/></svg>Vision AI</a>
+        <a href="alerts" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-bell-ring"/></svg>Alerts<span class="count" aria-label="3 open">3</span></a>
+        <a href="reports"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-file-text"/></svg>Reports</a>
+      </nav>
+      <div class="side-foot">
+        <span class="chip caution">Demo workspace &middot; example data</span>
+        <div class="user"><span class="avatar" aria-hidden="true">EO</span><div><b>EHS officer</b>Demo account</div><a href="./" aria-label="Log out"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-log-out"/></svg></a></div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <a class="brand" href="heat" aria-label="Safora demo"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg2" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2994A"/><stop offset=".5" stop-color="#1F9D8C"/><stop offset="1" stop-color="#2F6EA8"/></linearGradient></defs><path d="M16 2.4 27.4 6.5v8.7c0 7-4.7 12.5-11.4 14.6C9.3 27.7 4.6 22.2 4.6 15.2V6.5Z" fill="url(#lg2)"/><path d="M8.6 15.9c2-3.6 4.5-5.4 7.4-5.4s5.4 1.8 7.4 5.4c-2 3.6-4.5 5.4-7.4 5.4s-5.4-1.8-7.4-5.4Z" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="15.9" r="2.4" fill="#fff"/></svg></span><span translate="no">Safora</span></a>
+        <div class="user-mini"><span class="chip caution">Demo</span><a href="./" aria-label="Log out"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-log-out"/></svg></a></div>
+      </header>
+
+      <main class="page" id="main">
+        <div class="head">
+          <div>
+            <h1>Alerts</h1>
+            <p>Heat alerts and confirmed camera flags in one queue, most serious first.</p>
+          </div>
+        </div>
+
+        <div class="grid-2 list-first">
+          <section class="panel" aria-labelledby="list-h">
+            <div class="panel-head"><div><h2 id="list-h">Today</h2><p>3 open &middot; 1 closed</p></div></div>
+            <ul class="alert-list" id="alert-list">
+              <li><button class="alert-row" type="button" data-alert="A-0413" aria-pressed="true">
+                <span class="id">A-0413</span>
+                <span class="what"><strong>Walkway blocked near line 6</strong><span>CAM-04 &middot; confirmed by supervisor</span></span>
+                <span class="side-r"><span class="chip action">High</span><span class="due">14:12</span></span>
+              </button></li>
+              <li><button class="alert-row" type="button" data-alert="A-0412" aria-pressed="false">
+                <span class="id">A-0412</span>
+                <span class="what"><strong>Ironing above action level</strong><span>Heat rule HV-2 &middot; 32.4&nbsp;°C</span></span>
+                <span class="side-r"><span class="chip action">High</span><span class="due">14:08</span></span>
+              </button></li>
+              <li><button class="alert-row" type="button" data-alert="A-0411" aria-pressed="false">
+                <span class="id">A-0411</span>
+                <span class="what"><strong>Rest area over its limit</strong><span>CAM-06 &middot; waiting for confirmation</span></span>
+                <span class="side-r"><span class="chip caution">Medium</span><span class="due">13:42</span></span>
+              </button></li>
+              <li><button class="alert-row" type="button" data-alert="A-0409" aria-pressed="false">
+                <span class="id">A-0409</span>
+                <span class="what"><strong>Rest-area check, sewing line 4</strong><span>Camera flag dismissed: no issue</span></span>
+                <span class="side-r"><span class="chip ok">Closed</span><span class="due">10:40</span></span>
+              </button></li>
+            </ul>
+          </section>
+
+          <div>
+            <!-- A-0413: camera hazard -->
+            <section class="panel detail" id="d-A-0413" aria-labelledby="h-0413">
+              <div class="panel-head">
+                <div><h2 id="h-0413">A-0413 &middot; Walkway blocked near line 6</h2><p>Camera flag, confirmed by the line supervisor.</p></div>
+                <span class="chip caution" data-status>Clearing in progress</span>
+              </div>
+              <div class="panel-body">
+                <dl class="facts">
+                  <div><dt>Camera</dt><dd>CAM-04, sewing floor</dd></div>
+                  <div><dt>First seen</dt><dd>14:12</dd></div>
+                  <div><dt>Confirmed</dt><dd>14:15</dd></div>
+                </dl>
+                <div class="evidence">
+                  <figure>
+                    <div class="cam"><img src="assets/img/photo-f106738034-500.webp" width="500" height="376" alt="Frame from CAM-04 with cartons boxed inside the walkway" loading="lazy"><span class="cam-time">14:12:08</span><div class="bbox" style="left:73.5%;top:62.5%;width:10%;height:17.5%" aria-hidden="true"></div></div>
+                    <figcaption>Flag frame, 14:12</figcaption>
+                  </figure>
+                  <div class="rule-box" style="margin-top:0"><strong>Rule CV-1, set by EHS:</strong> anything inside a marked walkway or exit for more than 3 minutes is flagged. A supervisor confirms the flag before it becomes an alert.</div>
+                </div>
+              </div>
+              <div class="panel-head ruled"><h2>What happens next</h2><button class="btn btn-quiet btn-sm" type="button" data-reset>Restart demo</button></div>
+              <div class="panel-body">
+                <ol class="steps flow" data-at="1" data-closed="Closed">
+                  <li class="step" data-status="Confirmed"><span class="step-dot" aria-hidden="true"></span><h3>Flag confirmed</h3>
+                    <div class="step-body done"><p>14:15. Confirmed on the CAM-04 frame by the line supervisor.</p></div></li>
+                  <li class="step" data-status="Clearing in progress"><span class="step-dot" aria-hidden="true"></span><h3>Supervisor clears the walkway</h3>
+                    <div class="step-body now">
+                      <div class="checks">
+                        <label class="check"><input type="checkbox"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-layers"/></svg>Cartons moved to storage</label>
+                        <label class="check"><input type="checkbox"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-door-open"/></svg>Walkway marking visible</label>
+                      </div>
+                      <button class="btn btn-dark btn-sm" type="button" data-next data-gate>Mark cleared</button>
+                    </div>
+                    <div class="step-body done"><p>14:22. Cartons moved, walkway marking visible.</p></div></li>
+                  <li class="step" data-status="Waiting for a clear frame"><span class="step-dot" aria-hidden="true"></span><h3>Check a new frame</h3>
+                    <div class="step-body now"><p>Safora compares a new frame with the clear photo of this walkway.</p><button class="btn btn-dark btn-sm" type="button" data-next>Check new frame</button></div>
+                    <div class="step-body done"><p>14:24. The new frame matches the clear photo.</p></div></li>
+                  <li class="step" data-status="Waiting for EHS sign-off"><span class="step-dot" aria-hidden="true"></span><h3>EHS closes the alert</h3>
+                    <div class="step-body now"><p>Only a person closes an alert.</p><button class="btn btn-primary btn-sm" type="button" data-next>Close alert</button></div>
+                    <div class="step-body done"><p class="result-box">Closed at 14:26. The walkway was blocked for about 12 minutes.</p><p>The clear frame shows the walkway at 14:24. It doesn’t show what happened between frames.</p></div></li>
+                </ol>
+              </div>
+            </section>
+
+            <!-- A-0412: heat -->
+            <section class="panel detail" id="d-A-0412" aria-labelledby="h-0412" hidden>
+              <div class="panel-head">
+                <div><h2 id="h-0412">A-0412 &middot; Ironing &amp; finishing</h2><p>The supervisor’s phone and the EHS desk work from the same record.</p></div>
+                <span class="chip caution" data-status>Waiting for supervisor</span>
+              </div>
+              <div class="panel-body">
+                <dl class="facts">
+                  <div><dt>Reading</dt><dd>32.4&nbsp;°C at 14:05</dd></div>
+                  <div><dt>Above limit since</dt><dd>About 13:10 (between readings)</dd></div>
+                  <div><dt>Workload</dt><dd>Heavy</dd></div>
+                  <div><dt>Assigned to</dt><dd>Ironing supervisor</dd></div>
+                  <div><dt>Sent by</dt><dd>Safora alerts</dd></div>
+                  <div><dt>Due</dt><dd>15:10</dd></div>
+                </dl>
+                <p class="rule-box"><strong>Rule HV-2, version 3, set by EHS:</strong> WBGT at or above 30.0&nbsp;°C, heavy work, for 30 minutes or more. The limit is written down by people; the software does not set it.</p>
+              </div>
+              <div class="panel-head ruled"><h2>What happens next</h2><button class="btn btn-quiet btn-sm" type="button" data-reset>Restart demo</button></div>
+              <div class="panel-body">
+                <ol class="steps flow" data-at="1" data-closed="Closed">
+                  <li class="step" data-status="Sent"><span class="step-dot" aria-hidden="true"></span><h3>Alert sent to supervisor</h3>
+                    <div class="step-body done"><p>14:08. Sent through Safora alerts to the supervisor’s phone.</p></div></li>
+                  <li class="step" data-status="Waiting for supervisor"><span class="step-dot" aria-hidden="true"></span><h3>Supervisor acknowledges</h3>
+                    <div class="step-body now"><p>On the supervisor’s phone this is one tap.</p><button class="btn btn-dark btn-sm" type="button" data-next>Acknowledge</button></div>
+                    <div class="step-body done"><p>Acknowledged at 14:11.</p></div></li>
+                  <li class="step" data-status="Action in progress"><span class="step-dot" aria-hidden="true"></span><h3>Floor actions</h3>
+                    <div class="step-body now">
+                      <p>Tick each action once it is done on the floor.</p>
+                      <div class="checks">
+                        <label class="check"><input type="checkbox"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-droplets"/></svg>Water point stocked</label>
+                        <label class="check"><input type="checkbox"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-clipboard-check"/></svg>ORS at the line</label>
+                        <label class="check"><input type="checkbox"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-fan"/></svg>Fans running</label>
+                        <label class="check"><input type="checkbox"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-users"/></svg>Rest rotation started</label>
+                      </div>
+                      <button class="btn btn-dark btn-sm" type="button" data-next data-gate>Mark actions done</button>
+                    </div>
+                    <div class="step-body done"><p>14:36. Water, ORS, fans and rest rotation in place.</p></div></li>
+                  <li class="step" data-status="Needs a follow-up reading"><span class="step-dot" aria-hidden="true"></span><h3>Follow-up WBGT reading</h3>
+                    <div class="step-body now">
+                      <p>A new reading is needed before the alert can close.</p>
+                      <div class="inline-form">
+                        <div class="field"><label for="follow">WBGT (°C)</label><input class="input" id="follow" name="followup" type="text" inputmode="decimal" value="29.6" autocomplete="off" spellcheck="false"></div>
+                        <button class="btn btn-dark btn-sm" type="button" data-next style="min-height:46px">Save follow-up</button>
+                      </div>
+                    </div>
+                    <div class="step-body done"><p>29.6&nbsp;°C at 14:58, WBGT meter A (sample).</p></div></li>
+                  <li class="step" data-status="Waiting for EHS sign-off"><span class="step-dot" aria-hidden="true"></span><h3>EHS closes the alert</h3>
+                    <div class="step-body now"><p>Review the follow-up reading, then close. Only a person closes an alert.</p><button class="btn btn-primary btn-sm" type="button" data-next>Close alert</button></div>
+                    <div class="step-body done"><p class="result-box">Closed at 15:02. WBGT went from 32.4 to 29.6&nbsp;°C (−2.8&nbsp;°C) in 50 minutes.</p><p>The follow-up reading shows how the air changed. It doesn’t show that anyone has recovered.</p></div></li>
+                </ol>
+              </div>
+            </section>
+
+            <!-- A-0411 -->
+            <section class="panel detail" id="d-A-0411" aria-labelledby="h-0411" hidden>
+              <div class="panel-head">
+                <div><h2 id="h-0411">A-0411 &middot; Rest area over its limit</h2><p>Camera flag waiting for a supervisor to confirm or dismiss.</p></div>
+                <span class="chip caution">Needs confirmation</span>
+              </div>
+              <div class="panel-body">
+                <dl class="facts">
+                  <div><dt>Camera</dt><dd>CAM-06, rest area</dd></div>
+                  <div><dt>Count</dt><dd>9 people, limit 6</dd></div>
+                  <div><dt>Lasted</dt><dd>4 minutes, from 13:42</dd></div>
+                </dl>
+                <p class="rule-box">This flag is not an alert yet. Open it in Vision AI to look at the frames and confirm or dismiss it.</p>
+                <a class="btn btn-dark btn-sm" href="video?cam=cam06" style="margin-top:16px">Open in Vision AI<svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"/></svg></a>
+              </div>
+            </section>
+
+            <!-- A-0409 -->
+            <section class="panel detail" id="d-A-0409" aria-labelledby="h-0409" hidden>
+              <div class="panel-head">
+                <div><h2 id="h-0409">A-0409 &middot; Rest-area check, sewing line 4</h2><p>Camera flag reviewed and dismissed.</p></div>
+                <span class="chip ok">Closed</span>
+              </div>
+              <div class="panel-body">
+                <dl class="facts">
+                  <div><dt>Flagged</dt><dd>10:31</dd></div>
+                  <div><dt>Decision</dt><dd>Dismissed at 10:40</dd></div>
+                  <div><dt>Reason</dt><dd>People were passing through, not resting</dd></div>
+                </dl>
+                <p class="rule-box">Dismissed flags stay in the log and in the shift report, so EHS can see how often the camera check is wrong.</p>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <p class="foot-note">Demo workspace. Names, times and readings are example data.</p>
+      </main>
+    </div>
+
+    <nav class="tabbar" aria-label="Main">
+      <a href="heat"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-thermometer-sun"/></svg>Heat</a>
+      <a href="video"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-cctv"/></svg>Vision</a>
+      <a href="alerts" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-bell-ring"/></svg>Alerts<span class="badge" aria-label="3 open">3</span></a>
+      <a href="reports"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-file-text"/></svg>Reports</a>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

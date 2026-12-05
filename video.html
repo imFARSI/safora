@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vision AI | Safora demo</title>
+  <meta name="description" content="Safora demo workspace: camera clips checked for blocked walkways and crowded rest areas, with a panel to ask questions about the footage. Example data only.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="app-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="app">
+    <aside class="side">
+      <a class="brand" href="heat" aria-label="Safora demo, heat compliance"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg1" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2994A"/><stop offset=".5" stop-color="#1F9D8C"/><stop offset="1" stop-color="#2F6EA8"/></linearGradient></defs><path d="M16 2.4 27.4 6.5v8.7c0 7-4.7 12.5-11.4 14.6C9.3 27.7 4.6 22.2 4.6 15.2V6.5Z" fill="url(#lg1)"/><path d="M8.6 15.9c2-3.6 4.5-5.4 7.4-5.4s5.4 1.8 7.4 5.4c-2 3.6-4.5 5.4-7.4 5.4s-5.4-1.8-7.4-5.4Z" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="15.9" r="2.4" fill="#fff"/></svg></span><span translate="no">Safora</span></a>
+      <div class="site-pick"><b>Sample Factory, Gazipur</b><span>Day shift &middot; 08:00–17:00</span></div>
+      <nav class="snav" aria-label="Main">
+        <a href="heat"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-thermometer-sun"/></svg>Heat compliance</a>
+        <a href="video" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-cctv"/></svg>Vision AI</a>
+        <a href="alerts"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-bell-ring"/></svg>Alerts<span class="count" aria-label="3 open">3</span></a>
+        <a href="reports"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-file-text"/></svg>Reports</a>
+      </nav>
+      <div class="side-foot">
+        <span class="chip caution">Demo workspace &middot; example data</span>
+        <div class="user"><span class="avatar" aria-hidden="true">EO</span><div><b>EHS officer</b>Demo account</div><a href="./" aria-label="Log out"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-log-out"/></svg></a></div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <a class="brand" href="heat" aria-label="Safora demo"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg2" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2994A"/><stop offset=".5" stop-color="#1F9D8C"/><stop offset="1" stop-color="#2F6EA8"/></linearGradient></defs><path d="M16 2.4 27.4 6.5v8.7c0 7-4.7 12.5-11.4 14.6C9.3 27.7 4.6 22.2 4.6 15.2V6.5Z" fill="url(#lg2)"/><path d="M8.6 15.9c2-3.6 4.5-5.4 7.4-5.4s5.4 1.8 7.4 5.4c-2 3.6-4.5 5.4-7.4 5.4s-5.4-1.8-7.4-5.4Z" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="15.9" r="2.4" fill="#fff"/></svg></span><span translate="no">Safora</span></a>
+        <div class="user-mini"><span class="chip caution">Demo</span><a href="./" aria-label="Log out"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-log-out"/></svg></a></div>
+      </header>
+
+      <main class="page" id="main">
+        <div class="head">
+          <div>
+            <h1>Vision AI</h1>
+            <p>Clips are checked for hazards, and you can ask questions about them. A person confirms every flag.</p>
+          </div>
+          <div class="head-tools"><button class="btn btn-ghost btn-sm" type="button" data-toast="Demo workspace: clip upload is turned off here."><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-upload"/></svg>Upload a clip</button></div>
+        </div>
+
+        <div class="camtabs" role="tablist" aria-label="Cameras" id="camtabs">
+          <button role="tab" type="button" id="t-cam04" data-cam="cam04" aria-selected="true" aria-controls="viewer">CAM-04 &middot; Sewing floor<span class="n" aria-label="1 flag">1</span></button>
+          <button role="tab" type="button" id="t-cam06" data-cam="cam06" aria-selected="false" aria-controls="viewer" tabindex="-1">CAM-06 &middot; Rest area<span class="n" aria-label="1 flag">1</span></button>
+          <button role="tab" type="button" id="t-cam07" data-cam="cam07" aria-selected="false" aria-controls="viewer" tabindex="-1">CAM-07 &middot; Overview</button>
+        </div>
+
+        <div class="grid-2">
+          <section class="panel" id="viewer" role="tabpanel" aria-labelledby="t-cam04">
+            <div class="panel-head">
+              <div><h2 id="clip-title">Clip 14:00–14:15</h2><p id="clip-sub">Sampled every 2 seconds &middot; 450 frames</p></div>
+              <span class="chip hazard" id="clip-chip">1 flag</span>
+            </div>
+            <div class="viewer">
+              <div class="cam" id="cam">
+                <img id="cam-img" src="assets/img/photo-f106738034-960.webp" srcset="assets/img/photo-f106738034-500.webp 500w, assets/img/photo-f106738034-960.webp 960w, assets/img/photo-f106738034.webp 1280w" sizes="(max-width: 1100px) 92vw, 640px" width="960" height="721" alt="Sewing floor from a ceiling camera, cartons inside the marked walkway on the right">
+                <span class="cam-label"><span class="rec" aria-hidden="true"></span><span id="cam-name">CAM-04 &middot; Sewing floor</span></span>
+                <span class="cam-time" id="cam-time">14:12:08</span>
+                <div id="boxes">
+                  <div class="bbox zone inside" style="left:70%;top:52%;width:29%;height:46%" aria-hidden="true"><span>Walkway</span></div>
+                  <div class="bbox r" style="left:73.5%;top:62.5%;width:10%;height:17.5%" aria-hidden="true"><span>Object in walkway</span></div>
+                </div>
+                <div class="cam-foot" id="cam-foot"><span class="cam-pill hot">Walkway blocked &middot; 6 min</span></div>
+              </div>
+              <div class="timeline" id="timeline">
+                <span class="track"></span>
+                <span class="playhead" id="playhead" style="left:80%"></span>
+                <button class="ev" type="button" style="left:80%" data-t="14:12:08" data-pos="80" aria-label="Flag at 14:12: object in walkway"></button>
+              </div>
+              <div class="tl-labels"><span id="tl-a">14:00</span><span id="tl-b">14:15</span></div>
+            </div>
+          </section>
+
+          <section class="panel prompt" aria-labelledby="ask-h">
+            <div class="panel-head">
+              <div><h2 id="ask-h">Ask about this clip</h2><p id="ask-sub">CAM-04 &middot; 14:00–14:15</p></div>
+            </div>
+            <div class="prompt-log" id="prompt-log" aria-live="polite">
+              <p class="prompt-empty" id="prompt-empty">Ask a safety question in plain words. Answers cite the frames they use, and say so when the view doesn’t show enough.</p>
+            </div>
+            <div class="chips-q" id="chips-q"></div>
+            <form class="prompt-form" id="prompt-form" autocomplete="off">
+              <label class="sr" for="prompt-input">Your question</label>
+              <input class="input" id="prompt-input" name="q" type="text" placeholder="Ask about this clip…" spellcheck="true">
+              <button class="send" type="submit" aria-label="Send question"><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-send"/></svg></button>
+            </form>
+          </section>
+        </div>
+
+        <section class="panel" aria-labelledby="flags-h">
+          <div class="panel-head"><div><h2 id="flags-h">Flags waiting for a decision</h2><p>Confirming a flag sends an alert to the supervisor on shift. Dismissing it keeps the record.</p></div></div>
+          <ul class="findings">
+            <li class="finding" id="f-walk">
+              <div class="cam"><img src="assets/img/photo-f106738034-500.webp" width="500" height="376" alt="" loading="lazy"><div class="bbox" style="left:73.5%;top:62.5%;width:10%;height:17.5%" aria-hidden="true"></div></div>
+              <div>
+                <span class="meta">CAM-04 &middot; 14:12 &middot; lasted 6 min</span>
+                <b>Object in walkway near line 6</b>
+                <p>Cartons and a fabric bundle inside the marked walkway. Compared with the clear photo taken at 08:00.</p>
+              </div>
+              <div class="decide-wrap">
+                <div class="decision"><button class="btn btn-dark btn-sm" type="button" data-decide="confirmed">Confirm</button><button class="btn btn-ghost btn-sm" type="button" data-decide="dismissed">Dismiss</button></div>
+                <div class="decision-result" data-kind="confirmed"><span>Confirmed. Alert A-0413 sent.</span><button type="button" data-decide="undo">Undo</button></div>
+                <div class="decision-result" data-kind="dismissed"><span>Dismissed, kept in the log.</span><button type="button" data-decide="undo">Undo</button></div>
+              </div>
+            </li>
+            <li class="finding" id="f-rest">
+              <div class="cam"><img src="assets/img/photo-f33569385-500.webp" width="500" height="376" alt="" loading="lazy"><div class="bbox zone" style="left:2%;top:46%;width:30%;height:34%" aria-hidden="true"></div></div>
+              <div>
+                <span class="meta">CAM-06 &middot; 13:42 &middot; lasted 4 min</span>
+                <b>Rest area over its limit</b>
+                <p>Up to 9 people counted in the marked rest area. The limit set by EHS is 6.</p>
+              </div>
+              <div class="decide-wrap">
+                <div class="decision"><button class="btn btn-dark btn-sm" type="button" data-decide="confirmed">Confirm</button><button class="btn btn-ghost btn-sm" type="button" data-decide="dismissed">Dismiss</button></div>
+                <div class="decision-result" data-kind="confirmed"><span>Confirmed. Alert A-0411 sent.</span><button type="button" data-decide="undo">Undo</button></div>
+                <div class="decision-result" data-kind="dismissed"><span>Dismissed, kept in the log.</span><button type="button" data-decide="undo">Undo</button></div>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <p class="foot-note">Demo workspace. Frames are illustrative; boxes, counts and answers are example data.</p>
+      </main>
+    </div>
+
+    <nav class="tabbar" aria-label="Main">
+      <a href="heat"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-thermometer-sun"/></svg>Heat</a>
+      <a href="video" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-cctv"/></svg>Vision</a>
+      <a href="alerts"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-bell-ring"/></svg>Alerts<span class="badge" aria-label="3 open">3</span></a>
+      <a href="reports"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-file-text"/></svg>Reports</a>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

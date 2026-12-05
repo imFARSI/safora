@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reports | Safora demo</title>
+  <meta name="description" content="Safora demo workspace: shift report and compliance log with heat readings, camera flags and decisions. Example data only.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="app-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="app">
+    <aside class="side">
+      <a class="brand" href="heat" aria-label="Safora demo, heat compliance"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg1" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2994A"/><stop offset=".5" stop-color="#1F9D8C"/><stop offset="1" stop-color="#2F6EA8"/></linearGradient></defs><path d="M16 2.4 27.4 6.5v8.7c0 7-4.7 12.5-11.4 14.6C9.3 27.7 4.6 22.2 4.6 15.2V6.5Z" fill="url(#lg1)"/><path d="M8.6 15.9c2-3.6 4.5-5.4 7.4-5.4s5.4 1.8 7.4 5.4c-2 3.6-4.5 5.4-7.4 5.4s-5.4-1.8-7.4-5.4Z" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="15.9" r="2.4" fill="#fff"/></svg></span><span translate="no">Safora</span></a>
+      <div class="site-pick"><b>Sample Factory, Gazipur</b><span>Day shift &middot; 08:00–17:00</span></div>
+      <nav class="snav" aria-label="Main">
+        <a href="heat"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-thermometer-sun"/></svg>Heat compliance</a>
+        <a href="video"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-cctv"/></svg>Vision AI</a>
+        <a href="alerts"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-bell-ring"/></svg>Alerts<span class="count" aria-label="3 open">3</span></a>
+        <a href="reports" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-file-text"/></svg>Reports</a>
+      </nav>
+      <div class="side-foot">
+        <span class="chip caution">Demo workspace &middot; example data</span>
+        <div class="user"><span class="avatar" aria-hidden="true">EO</span><div><b>EHS officer</b>Demo account</div><a href="./" aria-label="Log out"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-log-out"/></svg></a></div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <a class="brand" href="heat" aria-label="Safora demo"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg2" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2994A"/><stop offset=".5" stop-color="#1F9D8C"/><stop offset="1" stop-color="#2F6EA8"/></linearGradient></defs><path d="M16 2.4 27.4 6.5v8.7c0 7-4.7 12.5-11.4 14.6C9.3 27.7 4.6 22.2 4.6 15.2V6.5Z" fill="url(#lg2)"/><path d="M8.6 15.9c2-3.6 4.5-5.4 7.4-5.4s5.4 1.8 7.4 5.4c-2 3.6-4.5 5.4-7.4 5.4s-5.4-1.8-7.4-5.4Z" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="15.9" r="2.4" fill="#fff"/></svg></span><span translate="no">Safora</span></a>
+        <div class="user-mini"><span class="chip caution">Demo</span><a href="./" aria-label="Log out"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-log-out"/></svg></a></div>
+      </header>
+
+      <main class="page" id="main">
+        <div class="head">
+          <div>
+            <h1>Reports</h1>
+            <p>Every reading, flag and decision, with its time and the rule behind it.</p>
+          </div>
+          <div class="head-tools"><button class="btn btn-dark btn-sm" type="button" data-toast="Demo workspace: PDF export is turned off here. A live workspace exports this report as a PDF."><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg>Export PDF</button></div>
+        </div>
+
+        <dl class="strip">
+          <div><dt>WBGT readings</dt><dd>22</dd></div>
+          <div><dt>Heat alerts</dt><dd>1<small>open</small></dd></div>
+          <div><dt>Camera flags</dt><dd>3<small>1 confirmed &middot; 1 dismissed</small></dd></div>
+          <div><dt>Questions asked</dt><dd>7</dd></div>
+        </dl>
+
+        <div class="grid-2">
+          <section class="panel" aria-labelledby="log-h">
+            <div class="panel-head"><div><h2 id="log-h">Compliance log: day shift, 5 Dec</h2><p>Heat and camera events side by side. Entries are added, never edited.</p></div></div>
+            <div class="table-wrap">
+              <table class="log">
+                <thead><tr><th scope="col">Time</th><th scope="col">Event</th><th scope="col">Source</th><th scope="col">Status</th></tr></thead>
+                <tbody>
+                  <tr><td class="t">14:24</td><td>New frame matches clear walkway photo</td><td class="tag-src">CAM-04</td><td><span class="chip ok">Clear</span></td></tr>
+                  <tr><td class="t">14:15</td><td>Walkway flag confirmed, alert A-0413</td><td class="tag-src">CAM-04</td><td><span class="chip action">Open</span></td></tr>
+                  <tr><td class="t">14:12</td><td>Object in walkway near line 6</td><td class="tag-src">CAM-04</td><td><span class="chip hazard">Flag</span></td></tr>
+                  <tr><td class="t">14:08</td><td>Ironing above action level, alert A-0412</td><td class="tag-src">Heat</td><td><span class="chip action">Open</span></td></tr>
+                  <tr><td class="t">14:05</td><td>Ironing reading 32.4&nbsp;°C, meter A</td><td class="tag-src">Heat</td><td><span class="chip action">Action</span></td></tr>
+                  <tr><td class="t">14:05</td><td>Sewing reading 29.1&nbsp;°C, meter A</td><td class="tag-src">Heat</td><td><span class="chip caution">Caution</span></td></tr>
+                  <tr><td class="t">13:42</td><td>Rest area count 9, limit 6</td><td class="tag-src">CAM-06</td><td><span class="chip caution">Needs review</span></td></tr>
+                  <tr><td class="t">12:05</td><td>Cutting reading 27.6&nbsp;°C, last of the day so far</td><td class="tag-src">Heat</td><td><span class="chip stale">Stale</span></td></tr>
+                  <tr><td class="t">10:40</td><td>Rest-area flag dismissed: people passing through</td><td class="tag-src">CAM-06</td><td><span class="chip ok">Closed</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <div style="display:grid;gap:20px">
+            <section class="panel" aria-labelledby="past-h">
+              <div class="panel-head"><div><h2 id="past-h">Past shift reports</h2><p>Sample files.</p></div></div>
+              <ul class="rep-list">
+                <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-file-text"/></svg><div><b>Day shift, 4 Dec</b><span>3 heat alerts &middot; 2 camera flags</span></div><button class="icon-btn" type="button" aria-label="Download day shift, 4 Dec" data-toast="Demo workspace: example report, no file to download."><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg></button></li>
+                <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-file-text"/></svg><div><b>Night shift, 3 Dec</b><span>0 heat alerts &middot; 1 camera flag</span></div><button class="icon-btn" type="button" aria-label="Download night shift, 3 Dec" data-toast="Demo workspace: example report, no file to download."><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg></button></li>
+                <li><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-file-text"/></svg><div><b>Day shift, 3 Dec</b><span>2 heat alerts &middot; 0 camera flags</span></div><button class="icon-btn" type="button" aria-label="Download day shift, 3 Dec" data-toast="Demo workspace: example report, no file to download."><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-download"/></svg></button></li>
+              </ul>
+            </section>
+
+            <section class="panel" aria-labelledby="not-h">
+              <div class="panel-head"><div><h2 id="not-h">What Safora does not do</h2></div></div>
+              <div class="panel-body">
+                <ul class="notdo">
+                  <li><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-ban"/></svg>Diagnose heat illness or say a worker is safe</li>
+                  <li><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-ban"/></svg>Recognise faces or name people in footage</li>
+                  <li><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-ban"/></svg>Score, rank or track how fast anyone works</li>
+                  <li><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-ban"/></svg>Close an alert without a person</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <p class="foot-note">Demo workspace. Names, times and readings are example data.</p>
+      </main>
+    </div>
+
+    <nav class="tabbar" aria-label="Main">
+      <a href="heat"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-thermometer-sun"/></svg>Heat</a>
+      <a href="video"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-cctv"/></svg>Vision</a>
+      <a href="alerts"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-bell-ring"/></svg>Alerts<span class="badge" aria-label="3 open">3</span></a>
+      <a href="reports" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-file-text"/></svg>Reports</a>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

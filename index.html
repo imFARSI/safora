@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Safora: heat compliance and Vision AI for garment factories</title>
+  <meta name="description" content="Safora pairs WBGT heat compliance with Vision AI on the CCTV you already have. Heat above your limits, blocked exits and crowded rest areas reach the right supervisor with clear steps, and EHS gets a record it can audit.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Safora: heat compliance and Vision AI for garment factories">
+  <meta property="og:description" content="WBGT heat compliance and Vision AI hazard detection in one workflow, from alert to audited close.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Safora">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="haze" aria-hidden="true"></div>
+
+  <div class="nav-shell">
+    <header class="nav">
+      <a class="brand" href="./" aria-label="Safora home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg1" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2994A"/><stop offset=".5" stop-color="#1F9D8C"/><stop offset="1" stop-color="#2F6EA8"/></linearGradient></defs><path d="M16 2.4 27.4 6.5v8.7c0 7-4.7 12.5-11.4 14.6C9.3 27.7 4.6 22.2 4.6 15.2V6.5Z" fill="url(#lg1)"/><path d="M8.6 15.9c2-3.6 4.5-5.4 7.4-5.4s5.4 1.8 7.4 5.4c-2 3.6-4.5 5.4-7.4 5.4s-5.4-1.8-7.4-5.4Z" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="15.9" r="2.4" fill="#fff"/></svg></span>
+        <span translate="no">Safora</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#heat">Heat compliance</a>
+        <a href="#vision">Vision AI</a>
+        <a href="#alerts">Alerts &amp; reports</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-end">
+        <a class="nav-login" href="login">Log in</a>
+        <a class="btn btn-primary btn-sm" href="login?demo=1">Try the demo</a>
+        <details class="nav-menu">
+          <summary aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-menu"/></svg></summary>
+          <div class="nav-menu-panel">
+            <a href="#heat">Heat compliance</a>
+            <a href="#vision">Vision AI</a>
+            <a href="#ask">Ask your cameras</a>
+            <a href="#alerts">Alerts &amp; reports</a>
+            <a href="#privacy">Privacy</a>
+            <a href="#faq">FAQ</a>
+            <a href="login">Log in</a>
+          </div>
+        </details>
+      </div>
+    </header>
+  </div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="wrap">
+        <div class="pillars" aria-label="Two products">
+          <span class="pillar heat"><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-thermometer-sun"/></svg>WBGT heat compliance</span>
+          <span class="pillar-plus" aria-hidden="true">+</span>
+          <span class="pillar vision"><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-scan-eye"/></svg>Vision AI on existing CCTV</span>
+        </div>
+        <h1 id="hero-h">Know when the floor is too hot<br class="br-lg"> <span class="grad">or a camera spots a hazard</span></h1>
+        <p class="hero-sub">Safora pairs WBGT heat compliance with Vision AI on the cameras you already have. When a limit is crossed or a hazard shows up on camera, the supervisor gets clear steps and EHS gets a record it can audit.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="login?demo=1">Try the demo<svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"/></svg></a>
+          <a class="btn btn-ghost" href="#products">See how it works</a>
+        </div>
+      </div>
+
+      <div class="scene" id="scene">
+        <div class="floor" aria-hidden="true"></div>
+        <div class="stage">
+          <div class="stage-inner" id="stage">
+            <!-- Heat pane -->
+            <article class="pane pane-heat" aria-label="Heat compliance panel, example data">
+              <div class="pane-head">
+                <span class="pane-badge heat"><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-thermometer-sun"/></svg></span>
+                <div><b>Heat compliance</b><span>Ironing &amp; finishing &middot; 14:05</span></div>
+                <span class="chip action">Action</span>
+              </div>
+              <div class="reading">
+                <div class="reading-v num">32.4<small>°C WBGT</small></div>
+                <p>Above the 30.0&nbsp;°C action level since about 13:10, heavy work.</p>
+              </div>
+              <div class="band" aria-hidden="true">
+                <div class="band-track"><span class="seg n"></span><span class="seg c"></span><span class="seg a"></span></div>
+                <span class="band-mark" style="left:84%"></span>
+                <div class="band-labels"><span>24</span><span style="left:40%">28</span><span style="left:60%">30</span><span style="right:0">34</span></div>
+              </div>
+              <div class="pane-chart" data-chart="ironing" data-size="s"></div>
+              <div class="zmini">
+                <div><b>Sewing</b><span class="num">29.1&nbsp;°C</span><span class="chip caution">Caution</span></div>
+                <div><b>Cutting</b><span class="num">27.6&nbsp;°C</span><span class="chip stale">Stale</span></div>
+              </div>
+            </article>
+
+            <!-- Vision pane -->
+            <article class="pane pane-vision" aria-label="Vision AI panel, example data">
+              <div class="pane-head">
+                <span class="pane-badge vision"><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-scan-eye"/></svg></span>
+                <div><b>Vision AI</b><span>CAM-09 &middot; Finished-goods store</span></div>
+                <span class="chip hazard">1 hazard</span>
+              </div>
+              <div class="cam scan">
+                <img src="assets/img/photo-f9436500-960.webp" srcset="assets/img/photo-f9436500-500.webp 500w, assets/img/photo-f9436500-960.webp 960w, assets/img/photo-f9436500.webp 1280w" sizes="(max-width: 900px) 92vw, 520px" width="960" height="720" alt="Finished-goods store seen from a high camera: pallet rows, a forklift, a hatched pedestrian crossing and two workers standing beside the forklift route" fetchpriority="high">
+                <span class="cam-label"><span class="rec" aria-hidden="true"></span>Live &middot; CAM-09</span>
+                <span class="cam-time">14:12:08</span>
+                <div class="bbox" style="left:26.5%;top:49%;width:6.5%;height:12.5%" aria-hidden="true"><span>Off footpath</span></div>
+                <div class="bbox zone" style="left:40.5%;top:63%;width:20%;height:11%" aria-hidden="true"><span>Crossing</span></div>
+                <div class="bbox excl inside" style="left:55%;top:69.5%;width:16.5%;height:27%" aria-hidden="true"><span>Forklift zone</span></div>
+              </div>
+              <div class="module-row">
+                <span class="qic vision"><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-ban"/></svg></span>
+                <div><b>Restricted areas &amp; routes</b><span>Exclusion zones, footpaths, crossings</span></div>
+                <span class="chip hazard">1 flag</span>
+              </div>
+            </article>
+
+            <!-- Shared queue -->
+            <div class="queue" aria-label="Shared alert queue, example">
+              <div class="queue-head"><b>One alert queue</b><span>2 open</span></div>
+              <div class="qrow arrive d1"><span class="qic heat"><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-thermometer-sun"/></svg></span><div><b>Ironing above action level</b><span>Heat &middot; 32.4&nbsp;°C &middot; 14:08</span></div><span class="chip action">High</span></div>
+              <div class="qrow arrive d2"><span class="qic vision"><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-triangle-alert"/></svg></span><div><b>People in forklift route</b><span>Vision AI &middot; CAM-09 &middot; 14:12</span></div><span class="chip action">High</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two products -->
+    <section class="section" id="products" aria-labelledby="duo-h">
+      <div class="wrap">
+        <div class="section-head center">
+          <h2 id="duo-h">Two safety systems. <span class="grad">One workflow.</span></h2>
+          <p>Heat stress and floor hazards are the two risks a garment floor faces every shift. Safora watches both and runs them through the same alerts, steps and records.</p>
+        </div>
+        <div class="duo">
+          <article class="prod prod-heat">
+            <span class="prod-ic"><svg class="icon lg" aria-hidden="true"><use href="assets/icons.svg#i-thermometer-sun"/></svg></span>
+            <h3>Heat compliance</h3>
+            <p>WBGT by zone, checked against the limits your EHS team sets, with rest-break steps when a zone runs hot.</p>
+            <ul>
+              <li><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg>Readings per zone from calibrated WBGT meters</li>
+              <li><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg>Limits by workload and time, shown on every alert</li>
+              <li><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg>Stale readings flagged, follow-up reading required</li>
+            </ul>
+            <a class="btn btn-quiet" href="#heat">Explore heat compliance<svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"/></svg></a>
+          </article>
+          <article class="prod prod-vision on-night">
+            <span class="prod-ic"><svg class="icon lg" aria-hidden="true"><use href="assets/icons.svg#i-scan-eye"/></svg></span>
+            <h3>Vision AI</h3>
+            <p>The CCTV you already have, reviewed for hazards against your rules and open to plain-language questions.</p>
+            <ul>
+              <li><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg>Blocked exits and walkways</li>
+              <li><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg>Overcrowded rest areas, PPE checks on request</li>
+              <li><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg>Ask your cameras: answers pinned to timestamped frames</li>
+            </ul>
+            <a class="btn btn-quiet" href="#vision">Explore Vision AI<svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"/></svg></a>
+          </article>
+        </div>
+        <div class="shared">
+          <div><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-bell-ring"/></svg><span><b>One alert queue</b>Sorted by severity, sent to the supervisor on shift</span></div>
+          <div><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-history"/></svg><span><b>One audit trail</b>Every reading, flag and decision, time-stamped</span></div>
+          <div><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-shield-check"/></svg><span><b>People decide</b>A supervisor confirms, EHS closes</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Heat -->
+    <section class="section" id="heat" aria-labelledby="heat-h" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="heat-h">WBGT heat compliance, <span class="grad">logged as the shift happens</span></h2>
+          <p>WBGT combines air temperature, humidity, radiant heat and air movement. It is the measure heat-stress guidelines set their limits in, so Safora works from WBGT readings, not air temperature.</p>
+        </div>
+
+        <div class="bento">
+          <article class="tile span-4 wide">
+            <div>
+              <h3>Every zone against its limits</h3>
+              <p>The day’s readings for each zone, with the caution and action levels your EHS team set.</p>
+            </div>
+            <div class="art panelx">
+              <div class="panelx-head"><h3>Ironing &amp; finishing</h3><span>WBGT today, °C &middot; hourly</span></div>
+              <div class="tile-chart" data-chart="ironing" data-size="m"></div>
+            </div>
+          </article>
+
+          <article class="tile span-2">
+            <div>
+              <h3>Limits anyone can read</h3>
+              <p>Written by your EHS team and shown on every alert.</p>
+            </div>
+            <div class="art policy">
+              <div class="policy-row"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-thermometer-sun"/></svg><div><div class="policy-k">Measure</div><div class="policy-v">WBGT, ironing &amp; finishing</div></div></div>
+              <div class="policy-row"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-activity"/></svg><div><div class="policy-k">Trigger</div><div class="policy-v">30.0&nbsp;°C or more for 30 min, heavy work</div></div></div>
+              <div class="policy-row"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-list-checks"/></svg><div><div class="policy-k">Actions</div><div class="policy-v">Alert supervisor, rest-break checklist, follow-up reading</div></div></div>
+            </div>
+          </article>
+
+          <article class="tile span-2">
+            <div>
+              <h3>Old readings are flagged</h3>
+              <p>A zone with no recent reading is marked stale, so no one trusts a number from the morning.</p>
+            </div>
+            <div class="art panelx">
+              <div class="zrow"><b>Cutting</b><span class="val">27.6<small>°C</small></span><span class="chip stale">Stale</span></div>
+              <div class="zrow one"><span>Last reading 12:05, 2 h 15 min ago</span></div>
+            </div>
+          </article>
+
+          <article class="tile span-2">
+            <div>
+              <h3>Alerts that say what to do</h3>
+              <p>The supervisor gets the steps, not just a number.</p>
+            </div>
+            <div class="art notif">
+              <span class="notif-app"><svg viewBox="0 0 32 32" aria-hidden="true" width="22" height="22"><path d="M8.6 15.9c2-3.6 4.5-5.4 7.4-5.4s5.4 1.8 7.4 5.4c-2 3.6-4.5 5.4-7.4 5.4s-5.4-1.8-7.4-5.4Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="16" cy="15.9" r="2.6" fill="currentColor"/></svg></span>
+              <div>
+                <div class="notif-head"><b>Safora</b><span>14:08</span></div>
+                Ironing is at 32.4&nbsp;°C WBGT. Start the rest rotation, stock water and ORS, re-check by 15:00.
+              </div>
+            </div>
+          </article>
+
+          <article class="tile span-2">
+            <div>
+              <h3>Closed with a follow-up reading</h3>
+              <p>An alert closes only after a new reading and an EHS sign-off.</p>
+            </div>
+            <div class="art panelx" style="padding:16px">
+              <ol class="mini-steps">
+                <li class="done"><span class="tick"><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg></span>Acknowledged<time>14:11</time></li>
+                <li class="done"><span class="tick"><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg></span>Floor actions done<time>14:36</time></li>
+                <li class="done"><span class="tick"><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-check"/></svg></span>Follow-up 29.6&nbsp;°C<time>14:58</time></li>
+                <li class="now"><span class="tick"></span>EHS sign-off<time>open</time></li>
+              </ol>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vision AI (dark) -->
+    <section class="night on-night" id="vision" aria-labelledby="vision-h">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="vision-h">Turn the CCTV you already have <span class="grad">into a safety sensor</span></h2>
+          <p>Safora’s Vision AI reviews sampled frames from your existing cameras. It flags hazards against your rules, checks PPE when you ask, and answers questions about the footage with timestamped frames as evidence. A supervisor confirms every flag before it becomes an alert.</p>
+        </div>
+
+        <div class="flow">
+          <div class="flow-step">
+            <span class="n"><i>1</i>Connect</span>
+            <h3>Connect a camera or upload a clip</h3>
+            <p>No new hardware: it works from the cameras already on the floor.</p>
+            <div class="dcard">
+              <div class="drow"><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-cctv"/></svg><span>CAM-02 &middot; Exit B</span><em class="live">Connected</em></div>
+              <div class="drow"><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-cctv"/></svg><span>CAM-04 &middot; Sewing floor</span><em class="live">Connected</em></div>
+              <div class="drow"><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-cctv"/></svg><span>CAM-06 &middot; Rest area</span><em class="live">Connected</em></div>
+              <div class="drow"><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-upload"/></svg><span>Upload a clip</span><em>MP4</em></div>
+            </div>
+          </div>
+          <div class="flow-step">
+            <span class="n"><i>2</i>Detect</span>
+            <h3>Hazards are marked on the frame</h3>
+            <p>Each flag carries the camera, the time and how long it lasted.</p>
+            <div class="dcard">
+              <div class="devent">
+                <div class="cam">
+                  <img src="assets/img/photo-f106738034-500.webp" width="500" height="376" alt="" loading="lazy" decoding="async">
+                  <div class="bbox" style="left:73.5%;top:62.5%;width:10%;height:17.5%" aria-hidden="true"></div>
+                </div>
+                <div>
+                  <b>Object in walkway</b>
+                  <span class="mono">CAM-04 &middot; 14:12 &middot; 6 min</span>
+                  <span class="chip hazard">High</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="flow-step">
+            <span class="n"><i>3</i>Confirm</span>
+            <h3>A supervisor confirms or dismisses</h3>
+            <p>Only a confirmed hazard becomes an alert with steps.</p>
+            <div class="dcard">
+              <b class="dq">Is the walkway blocked?</b>
+              <span class="dsub">CAM-04, 14:12, cartons near line 6</span>
+              <div class="dbtns"><span class="btn btn-primary btn-sm">Confirm</span><span class="btn btn-ghost btn-sm">Dismiss</span></div>
+              <div class="dnote"><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-circle-check"/></svg>Confirmed by line supervisor at 14:15</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modules">
+          <article class="module">
+            <div class="cam">
+              <img src="assets/img/photo-f106738034-960.webp" srcset="assets/img/photo-f106738034-500.webp 500w, assets/img/photo-f106738034-960.webp 960w" sizes="(max-width: 860px) 92vw, 370px" width="960" height="721" alt="Sewing floor with a box around cartons left in the marked walkway" loading="lazy" decoding="async">
+              <span class="cam-label">Illustrative</span>
+              <div class="bbox r" style="left:73.5%;top:62.5%;width:10%;height:17.5%" aria-hidden="true"><span>Blocked</span></div>
+              <div class="cam-foot"><span class="cam-pill hot"><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-door-open"/></svg>Walkway</span></div>
+            </div>
+            <h3>Blocked exits and walkways</h3>
+            <p>Each frame is compared with a reference image of the clear exit or walkway. Anything left longer than the time you set is flagged.</p>
+          </article>
+          <article class="module">
+            <div class="cam">
+              <img src="assets/img/photo-f33569385-960.webp" srcset="assets/img/photo-f33569385-500.webp 500w, assets/img/photo-f33569385-960.webp 960w" sizes="(max-width: 860px) 92vw, 370px" width="960" height="721" alt="Garment workshop with a dashed outline marking a zone and a people count" loading="lazy" decoding="async">
+              <span class="cam-label">Illustrative</span>
+              <div class="bbox zone" style="left:2%;top:46%;width:30%;height:34%" aria-hidden="true"><span>Zone: 9 / limit 6</span></div>
+              <div class="cam-foot"><span class="cam-pill hot"><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-users"/></svg>Over the limit</span></div>
+            </div>
+            <h3>Rest-area crowding</h3>
+            <p>People are counted inside a marked rest area and flagged when the count passes the limit your EHS team sets.</p>
+          </article>
+          <article class="module">
+            <div class="cam zoomed">
+              <img src="assets/img/photo-f106738034-960.webp" srcset="assets/img/photo-f106738034-960.webp 960w, assets/img/photo-f106738034.webp 1280w" sizes="(max-width: 860px) 92vw, 370px" width="960" height="721" alt="Close view of sewing operators, one marked as wearing a mask and one marked as unclear" loading="lazy" decoding="async">
+              <span class="cam-label">Illustrative</span>
+              <div class="bbox ok" style="left:18.4%;top:57.2%;width:16.2%;height:21.6%" aria-hidden="true"><span>Mask: yes</span></div>
+              <div class="bbox zone" style="left:74%;top:30%;width:13%;height:17%" aria-hidden="true"><span>Can’t tell</span></div>
+              <div class="cam-foot"><span class="cam-pill"><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-hand"/></svg>PPE check</span></div>
+            </div>
+            <h3>PPE checks on request</h3>
+            <p>Ask whether masks or gloves are worn in a zone. The answer shows the frames it used, and says so when the view can’t tell.</p>
+          </article>
+        </div>
+        <p class="fine">Illustrative frames with example overlays.</p>
+      </div>
+    </section>
+
+    <!-- Ask your cameras -->
+    <section class="section" id="ask" aria-labelledby="ask-h">
+      <div class="wrap split">
+        <div>
+          <div class="section-head">
+            <h2 id="ask-h">Ask your cameras. <span class="grad">Get answers with evidence.</span></h2>
+            <p>Type a question about a clip the way you would ask a colleague who watched it. A vision-language model reads sampled frames and answers in plain words.</p>
+          </div>
+          <ul class="points">
+            <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-film"/></svg></span><div><b>Every answer is pinned to frames</b><span>Timestamps and keyframes come with the answer, so anyone can check it.</span></div></li>
+            <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-circle-help"/></svg></span><div><b>“Cannot determine” instead of a guess</b><span>When the view doesn’t show it, the answer says so and suggests what would.</span></div></li>
+            <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-shield-check"/></svg></span><div><b>Built for safety questions</b><span>It won’t identify people or judge how fast anyone works.</span></div></li>
+          </ul>
+        </div>
+        <div class="askcard" aria-label="Example of the question panel">
+          <div class="askcard-head">
+            <div class="cam"><img src="assets/img/photo-f106738034-500.webp" width="500" height="376" alt="" loading="lazy" decoding="async"></div>
+            <div><b>CAM-04 &middot; Sewing floor</b><span>Clip 14:00–14:15 &middot; 450 frames</span></div>
+            <span class="chip info plain">Example</span>
+          </div>
+          <div class="ask">
+            <div class="ask-q">Was the walkway by line 6 ever blocked?</div>
+            <div class="ask-a"><b>Yes, from 14:12 for about 6 minutes.</b> Cartons and a fabric bundle sit inside the marked walkway on the right of the frame. It was clear again at 14:18.<div class="cite"><span>14:12:08</span><span>14:15:30</span><span>14:18:02</span></div></div>
+            <div class="ask-q">Is everyone at line 6 wearing gloves?</div>
+            <div class="ask-a unsure"><b>Cannot determine.</b> Hands at line 6 are hidden by the machines from this angle. A camera nearer the line, or a check in person, would answer this.</div>
+          </div>
+          <div class="askbox" aria-hidden="true"><span>Ask about this clip…</span><i><svg class="icon sm"><use href="assets/icons.svg#i-send"/></svg></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alerts -->
+    <section class="section" id="alerts" aria-labelledby="alerts-h" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="alerts-h">Heat and camera alerts in one list, <span class="grad">most serious first</span></h2>
+          <p>A heat alert and a blocked exit land in the same queue, sorted by severity and sent to the person who can act.</p>
+        </div>
+        <div class="prio">
+          <img src="assets/img/photo-f33569385-960.webp" srcset="assets/img/photo-f33569385-960.webp 960w, assets/img/photo-f33569385.webp 1280w" sizes="(max-width: 1160px) 96vw, 1160px" width="960" height="721" alt="Workers at cutting tables on a garment factory floor" loading="lazy" decoding="async">
+          <div class="alist" aria-label="Example alert list">
+            <div class="alist-head"><span>Open alerts &middot; day shift</span><span>3 open</span></div>
+            <div class="arow"><span class="chip action">High</span><span>Walkway blocked, line 6</span><span class="tag-src">Vision</span></div>
+            <div class="arow"><span class="chip action">High</span><span>Ironing above action level</span><span class="tag-src">Heat</span></div>
+            <div class="arow"><span class="chip caution">Medium</span><span>Rest area over its limit</span><span class="tag-src">Vision</span></div>
+            <div class="arow"><span class="chip stale">Check</span><span>Cutting reading is stale</span><span class="tag-src">Heat</span></div>
+          </div>
+        </div>
+        <div class="why4">
+          <div><svg class="icon lg" aria-hidden="true"><use href="assets/icons.svg#i-triangle-alert"/></svg><h3>Serious first</h3><p>Heat above the action level and blocked exits sit at the top.</p></div>
+          <div><svg class="icon lg" aria-hidden="true"><use href="assets/icons.svg#i-sliders-horizontal"/></svg><h3>Your rules decide</h3><p>Zone, shift and your limits decide what becomes an alert.</p></div>
+          <div><svg class="icon lg" aria-hidden="true"><use href="assets/icons.svg#i-send"/></svg><h3>The right person</h3><p>Sent to the supervisor on shift through Safora alerts.</p></div>
+          <div><svg class="icon lg" aria-hidden="true"><use href="assets/icons.svg#i-clipboard-check"/></svg><h3>Closed with evidence</h3><p>A follow-up reading or a clear frame, then an EHS sign-off.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reports -->
+    <section class="section" aria-labelledby="rep-h" style="padding-top:0">
+      <div class="wrap split">
+        <div class="report" aria-label="Example shift report">
+          <div class="report-top">
+            <div><b>Shift report: day shift</b><span>Gazipur plant &middot; 5 Dec</span></div>
+            <span class="btn btn-ghost btn-sm" aria-hidden="true"><svg class="icon sm"><use href="assets/icons.svg#i-download"/></svg>PDF</span>
+          </div>
+          <dl class="report-rows">
+            <div><dt>WBGT readings logged</dt><dd>22</dd></div>
+            <div><dt>Heat alerts</dt><dd>1 &middot; open</dd></div>
+            <div><dt>Vision AI flags</dt><dd>3 &middot; 1 confirmed, 1 pending, 1 dismissed</dd></div>
+            <div><dt>Questions asked about footage</dt><dd>7</dd></div>
+            <div><dt>Zones with stale readings</dt><dd>1</dd></div>
+          </dl>
+        </div>
+        <div>
+          <div class="section-head">
+            <h2 id="rep-h">Shift reports an auditor can follow</h2>
+            <p>Every reading, flag, decision and follow-up is kept with its time and the rule behind it. At the end of the shift it becomes one PDF.</p>
+          </div>
+          <ul class="points">
+            <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-history"/></svg></span><div><b>Nothing is rewritten</b><span>Changes are added to the record, never written over it.</span></div></li>
+            <li><span class="ic"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-file-text"/></svg></span><div><b>Heat and Vision AI, one report</b><span>Heat alerts and camera flags appear side by side.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="section" id="privacy" aria-labelledby="priv-h" style="padding-top:0">
+      <div class="wrap split">
+        <div>
+          <div class="section-head">
+            <h2 id="priv-h">See hazards, <span class="grad">not people</span></h2>
+            <p>Vision AI looks for conditions on the floor: a blocked exit, a crowded rest area, missing PPE. It is not built to watch workers.</p>
+          </div>
+          <ul class="refuse">
+            <li><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-ban"/></svg>No face recognition</li>
+            <li><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-ban"/></svg>No worker scoring or ranking</li>
+            <li><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-ban"/></svg>No productivity tracking</li>
+            <li><svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-ban"/></svg>No automatic action against a person</li>
+          </ul>
+          <div class="promise">
+            <span class="ic"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-shield-check"/></svg></span>
+            <div><b>A person decides, every time</b><span>The model flags and answers. A supervisor confirms, and EHS closes.</span></div>
+          </div>
+        </div>
+        <div class="cam privacy-cam">
+          <img src="assets/img/photo-f89582692-960.webp" srcset="assets/img/photo-f89582692-500.webp 500w, assets/img/photo-f89582692-960.webp 960w" sizes="(max-width: 860px) 92vw, 540px" width="960" height="600" alt="Wide view of a large garment factory floor from above" loading="lazy" decoding="async">
+          <div class="cam-foot">
+            <span class="cam-pill okay">Looks for: exits &middot; crowding &middot; PPE</span>
+            <span class="cam-pill">Never: faces &middot; names &middot; scores</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-h" style="padding-top:0">
+      <div class="wrap faq-grid">
+        <div class="section-head"><h2 id="faq-h">Questions EHS teams ask first</h2></div>
+        <div class="faq">
+          <details open>
+            <summary>Can we try Safora today?<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-chevron-down"/></svg></summary>
+            <p>Yes, in the demo workspace. It runs the full workflow (heat by zone, Vision AI on example clips, and alerts from start to close) on example data. Factory accounts are not open yet.</p>
+          </details>
+          <details>
+            <summary>Do we need new cameras or sensors?<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-chevron-down"/></svg></summary>
+            <p>Vision AI is designed for the cameras a factory already has. Heat compliance needs WBGT readings from a calibrated meter or WBGT sensor. A plain temperature and humidity sensor is not counted as WBGT.</p>
+          </details>
+          <details>
+            <summary>What is WBGT?<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-chevron-down"/></svg></summary>
+            <p>Wet Bulb Globe Temperature. It combines air temperature, humidity, radiant heat and air movement into one number, and it is the measure most heat-stress guidelines set their limits in.</p>
+          </details>
+          <details>
+            <summary>Can Vision AI identify workers?<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-chevron-down"/></svg></summary>
+            <p>No. It looks for hazards, not identities. It does not recognise faces, score workers or track productivity.</p>
+          </details>
+          <details>
+            <summary>What happens when the model isn’t sure?<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-chevron-down"/></svg></summary>
+            <p>It answers “cannot determine” and says why. A camera flag only becomes an alert after a supervisor confirms it.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="closing" aria-labelledby="close-h">
+      <h2 id="close-h">See heat and hazards <span class="grad">in one workspace</span></h2>
+      <p>Open the demo: zones and limits, a camera clip to question, and an alert to take from first flag to signed-off close.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="login?demo=1">Try the demo<svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"/></svg></a>
+        <a class="btn btn-quiet" href="login">Log in<svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="./" aria-label="Safora home"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg2" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2994A"/><stop offset=".5" stop-color="#1F9D8C"/><stop offset="1" stop-color="#2F6EA8"/></linearGradient></defs><path d="M16 2.4 27.4 6.5v8.7c0 7-4.7 12.5-11.4 14.6C9.3 27.7 4.6 22.2 4.6 15.2V6.5Z" fill="url(#lg2)"/><path d="M8.6 15.9c2-3.6 4.5-5.4 7.4-5.4s5.4 1.8 7.4 5.4c-2 3.6-4.5 5.4-7.4 5.4s-5.4-1.8-7.4-5.4Z" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="15.9" r="2.4" fill="#fff"/></svg></span><span translate="no">Safora</span></a>
+          <p>Heat compliance and Vision AI for garment factories.</p>
+        </div>
+        <div>
+          <h4>Product</h4>
+          <ul><li><a href="#heat">Heat compliance</a></li><li><a href="#vision">Vision AI</a></li><li><a href="#ask">Ask your cameras</a></li><li><a href="#alerts">Alerts &amp; reports</a></li></ul>
+        </div>
+        <div>
+          <h4>Resources</h4>
+          <ul><li><a href="login?demo=1">Demo workspace</a></li><li><a href="#faq">FAQ</a></li><li><a href="#privacy">Privacy approach</a></li></ul>
+        </div>
+        <div>
+          <h4>Account</h4>
+          <ul><li><a href="login">Log in</a></li><li><a href="login?demo=1">Try the demo</a></li></ul>
+        </div>
+      </div>
+      <div class="foot-base">
+        <span>&copy; 2026 Safora. All rights reserved.</span>
+        <span><a href="credits">Image credits</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

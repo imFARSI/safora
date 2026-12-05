@@ -1,0 +1,8 @@
+.playwright-cli/
+.vercel/
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+PRODUCT.md
+DESIGN.md

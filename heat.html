@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Heat compliance | Safora demo</title>
+  <meta name="description" content="Safora demo workspace: WBGT by zone, trend against EHS limits, and manual readings. Example data only.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body class="app-body">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="app">
+    <aside class="side">
+      <a class="brand" href="heat" aria-label="Safora demo, heat compliance"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg1" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2994A"/><stop offset=".5" stop-color="#1F9D8C"/><stop offset="1" stop-color="#2F6EA8"/></linearGradient></defs><path d="M16 2.4 27.4 6.5v8.7c0 7-4.7 12.5-11.4 14.6C9.3 27.7 4.6 22.2 4.6 15.2V6.5Z" fill="url(#lg1)"/><path d="M8.6 15.9c2-3.6 4.5-5.4 7.4-5.4s5.4 1.8 7.4 5.4c-2 3.6-4.5 5.4-7.4 5.4s-5.4-1.8-7.4-5.4Z" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="15.9" r="2.4" fill="#fff"/></svg></span><span translate="no">Safora</span></a>
+      <div class="site-pick"><b>Sample Factory, Gazipur</b><span>Day shift &middot; 08:00–17:00</span></div>
+      <nav class="snav" aria-label="Main">
+        <a href="heat" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-thermometer-sun"/></svg>Heat compliance</a>
+        <a href="video"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-cctv"/></svg>Vision AI</a>
+        <a href="alerts"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-bell-ring"/></svg>Alerts<span class="count" aria-label="3 open">3</span></a>
+        <a href="reports"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-file-text"/></svg>Reports</a>
+      </nav>
+      <div class="side-foot">
+        <span class="chip caution">Demo workspace &middot; example data</span>
+        <div class="user"><span class="avatar" aria-hidden="true">EO</span><div><b>EHS officer</b>Demo account</div><a href="./" aria-label="Log out"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-log-out"/></svg></a></div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <a class="brand" href="heat" aria-label="Safora demo"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg2" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2994A"/><stop offset=".5" stop-color="#1F9D8C"/><stop offset="1" stop-color="#2F6EA8"/></linearGradient></defs><path d="M16 2.4 27.4 6.5v8.7c0 7-4.7 12.5-11.4 14.6C9.3 27.7 4.6 22.2 4.6 15.2V6.5Z" fill="url(#lg2)"/><path d="M8.6 15.9c2-3.6 4.5-5.4 7.4-5.4s5.4 1.8 7.4 5.4c-2 3.6-4.5 5.4-7.4 5.4s-5.4-1.8-7.4-5.4Z" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="15.9" r="2.4" fill="#fff"/></svg></span><span translate="no">Safora</span></a>
+        <div class="user-mini"><span class="chip caution">Demo</span><a href="./" aria-label="Log out"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-log-out"/></svg></a></div>
+      </header>
+
+      <main class="page" id="main">
+        <div class="head">
+          <div>
+            <h1>Heat compliance</h1>
+            <p>Sample Factory, Gazipur &middot; Day shift &middot; 14:20</p>
+          </div>
+          <div class="head-tools"><a class="btn btn-dark btn-sm" href="#log-h">Log a reading</a></div>
+        </div>
+
+        <div class="banner" role="status">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-triangle-alert"/></svg>
+          <div><strong>Ironing &amp; finishing is above its action level</strong><span>32.4&nbsp;°C at 14:05, above 30.0&nbsp;°C since about 13:10 with heavy work. The supervisor has the alert.</span></div>
+          <a class="btn btn-sm" href="alerts?id=A-0412">Open alert<svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"/></svg></a>
+        </div>
+
+        <dl class="strip">
+          <div><dt>Zones</dt><dd>3</dd></div>
+          <div><dt>Above action level</dt><dd>1<small>Ironing</small></dd></div>
+          <div><dt>Readings today</dt><dd>22</dd></div>
+          <div><dt>Stale zones</dt><dd>1<small>Cutting</small></dd></div>
+        </dl>
+
+        <div class="grid-2">
+          <section class="panel" aria-labelledby="zones-h">
+            <div class="panel-head"><div><h2 id="zones-h">Zones</h2><p>Pick a zone to see its day.</p></div></div>
+            <div class="zone-labels" aria-hidden="true"><span>Zone</span><span>WBGT</span><span>Status</span><span>Last reading</span></div>
+            <ul class="zones">
+              <li><button class="zone" type="button" data-zone="cutting" aria-pressed="false">
+                <span class="zone-name">Cutting</span>
+                <span class="zone-reading">27.6<small>°C</small></span>
+                <span class="zone-status"><span class="chip stale">Stale reading</span></span>
+                <span class="zone-meta zone-last">12:05<em>2 h 15 min ago</em></span>
+              </button></li>
+              <li><button class="zone" type="button" data-zone="sewing" aria-pressed="false">
+                <span class="zone-name">Sewing</span>
+                <span class="zone-reading">29.1<small>°C</small></span>
+                <span class="zone-status"><span class="chip caution">Caution</span></span>
+                <span class="zone-meta zone-last">14:05<em>15 min ago</em></span>
+              </button></li>
+              <li><button class="zone" type="button" data-zone="ironing" aria-pressed="true">
+                <span class="zone-name">Ironing &amp; finishing</span>
+                <span class="zone-reading">32.4<small>°C</small></span>
+                <span class="zone-status"><span class="chip action">Action needed</span></span>
+                <span class="zone-meta zone-last">14:05<em>15 min ago</em></span>
+              </button></li>
+            </ul>
+            <div class="panel-head ruled"><div><h2 id="chart-title">Ironing &amp; finishing: WBGT today (°C)</h2><p>Limits set by the factory’s EHS team.</p></div></div>
+            <div class="chart" id="chart"></div>
+            <p class="chart-note" id="chart-note"></p>
+          </section>
+
+          <div style="display:grid;gap:20px">
+            <section class="panel" aria-labelledby="rule-h">
+              <div class="panel-head"><div><h2 id="rule-h">Rule for this zone</h2><p id="rule-zone">Ironing &amp; finishing &middot; rule HV-2, version 3</p></div></div>
+              <div class="policy">
+                <div class="policy-row"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-thermometer-sun"/></svg><div><div class="policy-k">Measure</div><div class="policy-v">WBGT from a calibrated meter</div></div></div>
+                <div class="policy-row"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-activity"/></svg><div><div class="policy-k">Trigger</div><div class="policy-v">30.0&nbsp;°C or more for 30 min, heavy work</div></div></div>
+                <div class="policy-row"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-list-checks"/></svg><div><div class="policy-k">Actions</div><div class="policy-v">Alert supervisor, rest-break checklist, follow-up reading</div></div></div>
+              </div>
+            </section>
+
+            <section class="panel" aria-labelledby="log-h">
+              <div class="panel-head"><div><h2 id="log-h">Log a reading</h2><p>From a calibrated WBGT meter.</p></div></div>
+              <form class="panel-body form" data-submit="Demo workspace: this reading isn’t saved. In a live workspace it’s checked against the zone’s rule." novalidate>
+                <div class="field">
+                  <label for="f-zone">Zone</label>
+                  <select class="select" id="f-zone" name="zone" autocomplete="off"><option>Cutting</option><option>Sewing</option><option selected>Ironing &amp; finishing</option></select>
+                </div>
+                <div class="field">
+                  <label for="f-wbgt">WBGT (°C)</label>
+                  <input class="input" id="f-wbgt" name="wbgt" type="text" inputmode="decimal" placeholder="31.2…" autocomplete="off" spellcheck="false">
+                </div>
+                <div class="field">
+                  <label for="f-ex">Workload</label>
+                  <select class="select" id="f-ex" name="workload" autocomplete="off"><option>Light</option><option>Moderate</option><option selected>Heavy</option></select>
+                </div>
+                <div class="field">
+                  <label for="f-dur">Minutes at this level</label>
+                  <input class="input" id="f-dur" name="minutes" type="text" inputmode="numeric" placeholder="30…" autocomplete="off" spellcheck="false">
+                </div>
+                <div class="field span-2">
+                  <label for="f-meter">Meter</label>
+                  <select class="select" id="f-meter" name="meter" autocomplete="off"><option>WBGT meter A (sample)</option><option>WBGT meter B (sample)</option></select>
+                  <span class="hint">Plain temperature and humidity sensors are not counted as WBGT.</span>
+                </div>
+                <div class="actions"><button class="btn btn-dark" type="submit">Save reading</button></div>
+              </form>
+            </section>
+          </div>
+        </div>
+
+        <p class="foot-note">Demo workspace. Names, times and readings are example data.</p>
+      </main>
+    </div>
+
+    <nav class="tabbar" aria-label="Main">
+      <a href="heat" aria-current="page"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-thermometer-sun"/></svg>Heat</a>
+      <a href="video"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-cctv"/></svg>Vision</a>
+      <a href="alerts"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-bell-ring"/></svg>Alerts<span class="badge" aria-label="3 open">3</span></a>
+      <a href="reports"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-file-text"/></svg>Reports</a>
+    </nav>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>

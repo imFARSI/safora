@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Log in | Safora</title>
+  <meta name="description" content="Log in to Safora, or open the demo workspace to see heat compliance and Vision AI with example data.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <main class="login">
+    <div class="login-form">
+      <a class="brand" href="./" aria-label="Safora home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg1" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F2994A"/><stop offset=".5" stop-color="#1F9D8C"/><stop offset="1" stop-color="#2F6EA8"/></linearGradient></defs><path d="M16 2.4 27.4 6.5v8.7c0 7-4.7 12.5-11.4 14.6C9.3 27.7 4.6 22.2 4.6 15.2V6.5Z" fill="url(#lg1)"/><path d="M8.6 15.9c2-3.6 4.5-5.4 7.4-5.4s5.4 1.8 7.4 5.4c-2 3.6-4.5 5.4-7.4 5.4s-5.4-1.8-7.4-5.4Z" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round"/><circle cx="16" cy="15.9" r="2.4" fill="#fff"/></svg></span>
+        <span translate="no">Safora</span>
+      </a>
+
+      <div class="login-box">
+        <h1>Log in to Safora</h1>
+        <p>Heat compliance and camera checks for your factory.</p>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="email">Work email</label>
+            <input class="input" id="email" name="email" type="email" autocomplete="username" inputmode="email" spellcheck="false" placeholder="name@factory.example">
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="pw">
+              <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password">
+              <button type="button" id="pw-toggle" aria-label="Show password" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-eye"/></svg></button>
+            </div>
+          </div>
+          <div class="login-row">
+            <span></span>
+            <a href="#" data-toast="Accounts aren’t open yet, so there’s no password to reset. Use the demo workspace.">Forgot password?</a>
+          </div>
+          <button class="btn btn-dark" type="submit">Log in</button>
+        </form>
+
+        <div class="or">or</div>
+        <a class="btn btn-primary" href="heat" id="demo-btn">Open the demo workspace<svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-arrow-right"/></svg></a>
+
+        <div class="login-note" role="note">
+          <svg class="icon sm" aria-hidden="true"><use href="assets/icons.svg#i-circle-alert"/></svg>
+          <span>Accounts aren’t open yet. Both buttons open the demo workspace with example data, and nothing you type is sent anywhere.</span>
+        </div>
+      </div>
+
+      <div class="login-foot">
+        <a href="./">Back to the Safora site</a>
+        <span>&copy; 2026 Safora</span>
+      </div>
+    </div>
+
+    <aside class="login-art" aria-label="Sample alerts">
+      <div class="login-stack">
+        <h2>Both risks, one queue</h2>
+        <div class="toastcard">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-thermometer-sun"/></svg>
+          <div><strong>Ironing: WBGT 32.4&nbsp;°C</strong>Above the action level for 38 min.</div>
+        </div>
+        <div class="toastcard amber">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#i-door-open"/></svg>
+          <div><strong>Walkway blocked: CAM-04</strong>Object in the walkway for 6 min.</div>
+        </div>
+        <div class="panelx">
+          <div class="panelx-head"><h3>Heat by zone</h3><span>Sample</span></div>
+          <div class="zrow"><b>Cutting</b><span class="val">27.6<small>°C</small></span><span class="chip stale">Stale</span></div>
+          <div class="zrow"><b>Sewing</b><span class="val">29.1<small>°C</small></span><span class="chip caution">Caution</span></div>
+          <div class="zrow"><b>Ironing &amp; finishing</b><span class="val">32.4<small>°C</small></span><span class="chip action">Action</span></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
