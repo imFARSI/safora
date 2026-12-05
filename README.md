@@ -4,6 +4,8 @@
 
 AETHERMIND 2026 · Team WDA (AM26-0253) · Track 2.5, Industry and Enterprise Automation · UN SDG Target 8.8
 
+**Live mockup:** https://safora-teal.vercel.app
+
 ## The problem
 
 Bangladesh's export garment factories face two safety risks that current tools don't turn into action:
