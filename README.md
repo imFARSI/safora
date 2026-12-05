@@ -95,24 +95,148 @@ These parts are not built yet and appear only as mockups:
 - PDF export
 - push alerts
 
-## Planned build, 11–20 December 2026
+## System architecture (planned for the 11–20 December build)
 
-| Part | Plan |
+Safora has three engines that feed one shared alert workflow:
+- a **deterministic rules engine** for heat stress
+- a **classical computer-vision pipeline** for hazard detection on CCTV
+- a **multimodal vision-language model (VLM)** that answers questions about footage and cites the frames it used
+
+They share an **event-sourced alert state machine** with a **person in the loop** and a **tamper-evident audit log**.
+
+```mermaid
+flowchart LR
+  subgraph Ingest
+    W["WBGT reading<br/>zone · workload · time"]
+    V["CCTV clip / RTSP / webcam"]
+  end
+  subgraph A["A · Heat rules engine"]
+    R["Versioned rules<br/>time above limit<br/>interpolated crossing"]
+  end
+  subgraph B["B · Vision AI engine"]
+    K["OpenCV decode<br/>frame sampling<br/>SSIM / pHash keyframes"]
+    D["B1 · YOLOX on ONNX Runtime<br/>+ ByteTrack + zone polygons"]
+    O["B1 · Obstruction check<br/>diff against a clear reference frame"]
+    Q["B2 · Gemini Flash VLM<br/>JSON answers citing frames"]
+  end
+  H{"Person confirms<br/>Confirm / Dismiss"}
+  C["C · Alert state machine<br/>priority queue · deadlines · escalation"]
+  P["Web Push (VAPID)<br/>installable phone app"]
+  E["D · Verify and close<br/>follow-up reading / clear frame<br/>EHS sign-off"]
+  L[("Append-only event store<br/>SQLite WAL · SHA-256 hash chain")]
+  X["ReportLab PDF / CSV<br/>shift and audit reports"]
+  W --> R --> C
+  V --> K --> D --> H
+  K --> O --> H
+  K --> Q
+  H --> C --> P
+  C --> E --> X
+  R -.-> L
+  H -.-> L
+  Q -.-> L
+  C -.-> L
+  E -.-> L
+```
+
+### A · Heat compliance engine
+- **Input schema:** a WBGT reading in °C, the zone, the workload class (light, moderate or heavy), the meter ID and a timestamp. Pydantic v2 checks value ranges, units, timestamp order and duplicates.
+- **Rules as data:** thresholds are declarative and versioned (JSON). Default values follow the ISO 7243:2017 WBGT reference values for each workload level, and the factory's EHS team approves each limit. Every evaluation stores the `rule_id@version` it used, so any past alert can be checked again with exactly the same rule.
+- **Evaluation:**
+  - Time above a threshold is measured over a sliding window.
+  - The time a zone crossed its limit is estimated by linear interpolation between two readings (for example, "above the limit since about 13:10").
+  - A reading is flagged as stale when the next one is later than the zone's sampling interval.
+  - A rising trend is spotted early from an EWMA and a least-squares slope, before the limit is reached.
+- **Determinism:** the engine is made of pure functions with no machine learning. The same inputs always give the same decision, and every rule is unit-tested against hand-calculated cases.
+
+### B1 · Computer-vision detection pipeline
+- **Ingestion:** a clip upload, an RTSP stream or a webcam, decoded with OpenCV (FFmpeg backend). Frames are sampled at 1–2 fps.
+- **Keyframe selection:** a frame becomes a keyframe when it differs enough from the last one, scored by SSIM and pHash distance, plus a fixed stride. This keeps compute and VLM tokens low without missing events.
+- **Person detection:** YOLOX-Nano or YOLOX-S, exported to ONNX and run with ONNX Runtime on the CPU.
+  - Frames are letterboxed to 640×640.
+  - Detections are filtered by confidence, then non-maximum suppression (NMS) removes duplicate boxes.
+  - INT8 dynamic quantization can be used for lower latency on CPU.
+- **Multi-object tracking:** ByteTrack assigns short-lived track IDs, so Safora can measure how long people stay in a zone. It never identifies faces or individuals.
+- **Zone reasoning:**
+  - EHS draws zone polygons once per camera, stored in normalised coordinates.
+  - Occupancy uses a point-in-polygon test on each box's foot point (bottom centre).
+  - Crowding means occupancy stays above the zone's capacity for at least N seconds.
+  - A restricted-route breach means a tracked person enters an exclusion polygon.
+- **Static obstruction in exits:** Safora compares each exit area with a clear reference frame from the same camera.
+  - It computes a masked absolute difference and an SSIM map, thresholds it with Otsu's method, then applies morphological opening to remove noise.
+  - CLAHE normalisation reduces false flags from lighting changes.
+  - A persistence filter needs k consecutive keyframes, so people walking past are not flagged.
+- **Output:** a structured flag with the hazard type, a confidence score, keyframe IDs and boxes. It goes to a supervisor to confirm before it can become an alert.
+
+### B2 · Video question answering with Gemini Flash
+- **Model:** Gemini Flash, a multimodal model. Its input is:
+  - the top-k keyframes, with timestamps burned into each image
+  - the zone metadata
+  - the user's question
+- **Retrieval:** a keyframe index by time and zone means only the frames that matter are sent, which keeps token cost down.
+- **Constrained decoding:** the model runs at temperature 0 under a fixed safety system prompt, and must answer in a JSON response schema:
+  - `answer`
+  - `verdict`: `yes`, `no` or `cannot_determine`
+  - `evidence`: a list of `{frame_id, timestamp, reason}`
+- **Grounding check:** every cited `frame_id` must be one of the frames Safora sent. If it isn't, the answer becomes `cannot_determine`, which removes answers pointing at frames that don't exist.
+- **Data minimisation:** only sampled keyframes leave Safora's storage, and only on the paid API tier, so they are not used for training. Every prompt and response is hashed and logged.
+- **Graceful degradation:** a timeout and a circuit breaker stop retries when the model is down. Safora then shows a summary from the detector alone, marked unverified.
+
+### C · Alert orchestration
+- **Finite-state machine:** `OPEN → ACKNOWLEDGED → ACTION_TAKEN → VERIFIED → CLOSED`, or `DISMISSED` with a reason. The server rejects any other transition.
+- **Person-in-the-loop gate:** heat alerts open automatically from the rules engine. Camera flags open only after a supervisor confirms them.
+- **Scheduling:**
+  - Alerts sit in a priority queue ordered by a severity score.
+  - Each alert has an owner and a deadline, and APScheduler timers escalate overdue alerts to EHS.
+- **Delivery:** Safora alerts are sent as Web Push notifications (VAPID, `pywebpush`) to an installable web app with a service worker. Open screens update live through Server-Sent Events.
+
+### D · Verification and reporting
+- **Closing needs evidence:** either a follow-up WBGT reading below the limit or a clear frame from the obstruction check, plus an EHS sign-off.
+- **Reports:** ReportLab builds the shift and audit PDFs, with CSV export alongside. Each report lists the rule versions and event IDs behind it, so an auditor can trace any line back to the raw event.
+
+### Event store
+- **Event sourcing:** every reading, flag, question, answer, decision and transition is written as an immutable event to SQLite in WAL mode. `BEFORE UPDATE` and `BEFORE DELETE` triggers stop anyone editing or deleting an event.
+- **Tamper evidence:** each event stores the SHA-256 hash of the event before it. The resulting hash chain shows if any record was altered.
+- **Read models:** the alert queue, the dashboards and the reports are all built from the event stream.
+
+### API, security and deployment
+- **API:**
+  - FastAPI (async, ASGI on Uvicorn), with Pydantic v2 request and response models and auto-generated OpenAPI docs.
+  - Video processing runs as background tasks, and the VLM endpoint is rate-limited.
+- **Access control:** JWT authentication with three roles: EHS officer, floor supervisor, and a read-only auditor.
+- **Frontend:** plain HTML, CSS and JavaScript with no framework, a PWA manifest and a service worker. It works from 390px phone screens up.
+- **Deployment:**
+  - The frontend is served by Vercel as a static site with clean URLs.
+  - The API runs as a Docker container with a persistent volume for SQLite.
+  - Secrets are kept in environment variables.
+
+### Evaluation plan
+- **Detection quality:** precision and recall of flags for each hazard type on labelled test clips, and false positives per camera-hour.
+- **Speed:** end-to-end latency per keyframe on CPU, from decode to flag.
+- **VLM answers:** how often answers are grounded in real frames, how often the model says `cannot_determine`, and the JSON schema pass rate.
+- **Heat rules:** unit tests against hand-calculated cases, plus replays of past readings to check the same rule always gives the same result.
+
+### Privacy by design
+- No face recognition, no worker identity and no per-worker scoring.
+- Track IDs are temporary and dropped after each clip.
+- Retention limits are set for clips and keyframes.
+
+### Tech stack
+
+| Layer | Technology |
 | --- | --- |
-| A · Heat rule engine | Deterministic Python rules: WBGT, workload and time, versioned and set by EHS. Readings that are too old get flagged. |
-| B1 · Detector | YOLOX person detector (Apache 2.0) running on CPU through ONNX Runtime, which counts people in each zone. Comparing each frame with a clear photo of the same view finds still objects in exits. |
-| B2 · Ask the footage | Gemini Flash, which is multimodal, reads sampled keyframes as images under a fixed safety prompt. It only sees keyframes, and every query is logged. |
-| C · Alert service | One queue sorted by severity, with an owner and due time for each alert. Safora alerts are pushed to the supervisor's phone through an installable web app. Overdue alerts are flagged to EHS. |
-| D · Verify and report | Closing an alert needs a follow-up reading or a clear frame, plus an EHS sign-off. Shift and audit reports export as PDF (ReportLab) and CSV. |
-| Event log | An append-only SQLite log of every reading, flag, question and decision, with its time and rule version. |
-| Stack | FastAPI, SQLite, OpenCV, YOLOX on ONNX Runtime, Gemini API (paid tier, so footage is not used for training), ReportLab, HTML/CSS/JS |
-| Hosting | Frontend on Vercel. In production, the API and database go on a small server with a persistent disk. |
-
-**Built to fail safely:** if the vision model is offline, Safora shows a summary from the detector alone, marked unverified.
-
-## Not an AI wrapper (rulebook 7.2)
-
-Two of Safora's engines use no language model at all: the heat rule engine and the person detector. The vision model only sees keyframes that Safora samples, under a fixed safety prompt. A person confirms every camera flag, and the event log records every reading, flag, question and decision. Safora's own logic decides what becomes an alert, who owns it and when it can close.
+| API | Python 3.11, FastAPI, Uvicorn (ASGI), Pydantic v2 |
+| Heat engine | Pure-Python rules with versioned JSON rule sets; ISO 7243 WBGT reference values |
+| Video I/O | OpenCV (FFmpeg backend); SSIM and pHash keyframe selection |
+| Detection | YOLOX-Nano / YOLOX-S (Apache 2.0) exported to ONNX, ONNX Runtime CPU, optional INT8 quantization |
+| Tracking | ByteTrack (MIT) |
+| Obstruction check | OpenCV: masked frame difference, SSIM map, Otsu thresholding, morphological opening, CLAHE |
+| Vision-language model | Gemini Flash API (multimodal), JSON response schema, temperature 0 |
+| Alerts | Finite-state machine, APScheduler timers, Web Push (VAPID, pywebpush), Server-Sent Events |
+| Storage | SQLite (WAL), append-only event store, SHA-256 hash chain |
+| Reports | ReportLab (PDF), CSV |
+| Auth | JWT, role-based access control |
+| Frontend | HTML, CSS, vanilla JavaScript, PWA (manifest and service worker) |
+| Hosting | Vercel (frontend), Docker container with a persistent volume (API) |
 
 ## Competition rules this repository follows
 
@@ -136,12 +260,14 @@ Two of Safora's engines use no language model at all: the heat rule engine and t
 
 **Outside APIs and open-source tools planned for the build** (none are in this repository yet)
 - Gemini API (Google)
-- YOLOX (Apache 2.0)
-- ONNX Runtime
+- YOLOX (Apache 2.0) and ONNX Runtime
+- ByteTrack (MIT)
 - OpenCV
-- FastAPI
+- FastAPI, Uvicorn and Pydantic
+- APScheduler and pywebpush
 - SQLite
 - ReportLab
+- Docker
 
 **Photos**
 
